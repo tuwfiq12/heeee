@@ -1,0 +1,138 @@
+/* -------------------- إعداد الخلفية الأساسي والتأثيرات العامة -------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+#background-scene {
+    width: 100%;
+    height: 100%;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* خلفية متدرجة (جبال باهتة وخضرة عميقة) */
+    background: linear-gradient(to top, #2C5F2D 0%, #4CAF50 40%, #8BC34A 70%, #B2DFDB 100%); 
+}
+
+#scene-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 10vw rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* -------------------- تأثير كلمة "HEBA" (فوق الورقة) -------------------- */
+#heba-text {
+    position: absolute;
+    top: 30%; /* تم رفعه ليكون أعلى من رأس الوردة */
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    font-size: 10vw; 
+    font-family: 'Georgia', serif;
+    color: rgba(255, 192, 203, 0.85); /* لون الاسم ونوع الخط كما طلبته */
+    z-index: 20; /* أمام الورقة */
+    opacity: 0;
+    animation: fadeInText 4s ease-out 5s forwards; 
+}
+
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+/* -------------------- حاوية الوردة الواحدة -------------------- */
+#garden-container {
+    position: absolute;
+    bottom: 0%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2vw; /* حجم الساق في هذه الحاوية */
+    height: 0;
+}
+
+.rose {
+    position: absolute;
+    bottom: 0;
+    width: 100%; /* تأخذ عرض الحاوية (2vw) */
+    height: 0;
+    opacity: 1;
+    transform-origin: bottom center; 
+    z-index: 10;
+}
+
+/* -------------------- تصميم الأغصان (الساق الطويلة جداً) -------------------- */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    height: 70vh; /* **ارتفاع كبير جداً (يصل رأس الوردة إلى أعلى من المنتصف)** */
+    background-color: #008000;
+    border-radius: 50% / 0 0 100% 100%;
+    box-shadow: inset -0.5vw 0 1vw rgba(0, 0, 0, 0.4); /* ظل عميق */
+    transform: scaleY(0); 
+    transform-origin: bottom;
+}
+
+/* -------------------- تصميم البرعم (الوردة المغلقة) - التفاصيل الواقعية -------------------- */
+.bud-container {
+    position: absolute;
+    bottom: 70vh; /* توضع في أعلى الساق */
+    left: -8vw; /* لمركزتها فوق الساق */
+    width: 16vw; /* حجم هائل لتبدو واضحة على الهاتف */
+    height: 16vw;
+    transform: scale(0) rotate(0deg); 
+    transform-origin: center;
+    opacity: 0;
+}
+
+.bud {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #FF0000; 
+    /* شكل برعم وردة مغلق ومفصل */
+    border-radius: 40% 40% 60% 60%;
+    box-shadow: 
+        inset 0 0 2vw rgba(0, 0, 0, 0.6), /* ظل داخلي للعمق */
+        0 0 1.5vw rgba(255, 0, 0, 0.8); /* توهج خارجي */
+    border-top: 1vw solid #8B0000; /* تحديد علوي داكن */
+}
+
+/* -------------------- تصميم الأوراق الخضراء (الواقعية) -------------------- */
+.leaf {
+    position: absolute;
+    width: 10vw; /* حجم كبير للورقة */
+    height: 6vw;
+    background: #1A521A; 
+    border-radius: 0 50% 50% 0; 
+    box-shadow: 0.1vw 0.1vw 0.5vw rgba(0, 0, 0, 0.6); /* ظل واقعي */
+    z-index: 12;
+    transform-origin: left center;
+    transition: transform 0.5s ease-out;
+}
+
+/* موضع الورقة الوحيدة */
+#rose-leaf {
+    bottom: 30vh; /* موضع الورقة على ارتفاع مناسب */
+    left: -10vw; /* تنطلق من جانب الساق */
+    transform: rotate(-10deg) scaleX(0); /* تبدأ مخفية */
+}
+
+/* -------------------- Keyframes (النمو والتفاصيل) -------------------- */
+
+@keyframes leafGrowth { /* أنميشن نمو الورقة */
+    to { transform: rotate(-10deg) scaleX(1); }
+}
+
+@keyframes budGrowth {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
